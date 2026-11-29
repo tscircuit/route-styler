@@ -41,13 +41,15 @@ const isExactlyCollinearAndBetween = (
   const acX = c.x - a.x
   const acY = c.y - a.y
   const crossProduct = abX * acY - abY * acX
-  if (crossProduct !== 0) return false
+  const crossScale = Math.hypot(abX, abY) * Math.hypot(acX, acY)
+  if (Math.abs(crossProduct) > 1e-12 * crossScale) return false
 
   const baX = a.x - b.x
   const baY = a.y - b.y
   const bcX = c.x - b.x
   const bcY = c.y - b.y
-  return baX * bcX + baY * bcY <= 0
+  const dotScale = Math.hypot(baX, baY) * Math.hypot(bcX, bcY)
+  return baX * bcX + baY * bcY <= 1e-12 * dotScale
 }
 
 export const removeConsecutiveDuplicateWirePoints = (
